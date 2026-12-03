@@ -1,0 +1,24 @@
+EXPERIMENT:
+  NAME: ""
+  TAG: "ltkd/res50,mv2/imb_fac_01"
+  PROJECT: "cifar100_lt_baselines"
+DATASET:
+  TYPE: "cifar100_lt"
+  TRAIN:
+    IMB_FAC: 0.1
+DISTILLER:
+  TYPE: "LTKD"
+  TEACHER: "ResNet50"
+  STUDENT: "MobileNetV2"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.01
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
+LTKD:
+  INTER: 6.0
+  INTRA: 8.0

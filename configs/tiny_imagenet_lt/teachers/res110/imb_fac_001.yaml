@@ -1,0 +1,21 @@
+EXPERIMENT:
+  NAME: ""
+  TAG: "vanilla,res110/imb_fac_001"
+  PROJECT: "tiny_imagenet_lt_teachers"
+DATASET:
+  TYPE: "tiny_imagenet_lt"
+  TRAIN:
+    IMB_FAC: 0.01
+DISTILLER:
+  TYPE: "NONE"
+  TEACHER: "resnet110"
+  STUDENT: "resnet110"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"

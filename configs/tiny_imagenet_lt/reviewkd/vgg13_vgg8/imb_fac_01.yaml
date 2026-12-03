@@ -1,0 +1,27 @@
+EXPERIMENT:
+  NAME: ""
+  TAG: "reviewkd/vgg13,vgg8/imb_fac_01"
+  PROJECT: "tiny_imagenet_lt_baselines"
+DATASET:
+  TYPE: "tiny_imagenet_lt"
+  TRAIN:
+    IMB_FAC: 0.1
+DISTILLER:
+  TYPE: "REVIEWKD"
+  TEACHER: "vgg13"
+  STUDENT: "vgg8"
+REVIEWKD:
+  REVIEWKD_WEIGHT: 5.0
+  SHAPES: [1, 4, 8, 16, 32]
+  OUT_SHAPES: [1, 4, 8, 16, 32]
+  IN_CHANNELS: [128, 256, 512, 512, 512]
+  OUT_CHANNELS: [128, 256, 512, 512, 512]
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
